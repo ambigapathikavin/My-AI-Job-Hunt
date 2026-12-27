@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>AI Job Hunt Tracker — 4.00+ Matches</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>🎯 AI Job Hunt</h1>
+        <p class="subtitle" id="meta-line">7-step workflow · Daily 8:00 AM IST · Always Apply Yourself</p>
+      </div>
+      <div class="top-actions">
+        <button id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="funnel" id="funnel-cards">
+      <div class="stat"><span class="stat-val" id="stat-checked">0</span><span class="stat-lbl">Checked</span></div>
+      <div class="stat"><span class="stat-val" id="stat-unique">0</span><span class="stat-lbl">Unique</span></div>
+      <div class="stat"><span class="stat-val" id="stat-open">0</span><span class="stat-lbl">Still Open</span></div>
+      <div class="stat"><span class="stat-val" id="stat-scored">0</span><span class="stat-lbl">Scored</span></div>
+      <div class="stat stat-accent"><span class="stat-val" id="stat-matches">0</span><span class="stat-lbl">≥ 4.00</span></div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="matches">≥ 4.00 Matches</button>
+        <button class="tab" data-tab="applied">Applied</button>
+        <button class="tab" data-tab="followup">Follow-Up Due</button>
+        <button class="tab" data-tab="all">All Scored</button>
+      </div>
+      <input type="search" id="search-input" class="search" placeholder="Filter company, role, location..." />
+    </section>
+
+    <section id="jobs-list" class="jobs-list">
+      <div class="empty-card">Loading tracker data…</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>Works on mobile, laptop & tablet. Status changes save in this browser; click <strong>Export CSV</strong> anytime to back up.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

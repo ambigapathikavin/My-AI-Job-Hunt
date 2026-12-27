@@ -1,0 +1,21 @@
+{
+  "job_id": "2980fec69b38",
+  "company": "ETS",
+  "title": "Internship - Advanced Analytics",
+  "dir": "output/tailored/ets-internship-advanced-analytic-2980fe",
+  "tailored_cv_md": "output/tailored/ets-internship-advanced-analytic-2980fe/tailored_cv.md",
+  "tailored_cv_pdf": "output/tailored/ets-internship-advanced-analytic-2980fe/tailored_cv.pdf",
+  "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Internship - Advanced Analytics role at ETS. With hands-on experience in machine learning, exploratory data analysis, feature engineering, and predictive modeling through my work at Omdena, I am well-prepared to contribute to the analytical capabilities of ETS-IQ.\n\nMy technical background includes Python, SQL, Scikit-learn, XGBoost, TensorFlow, and PyTorch. I have successfully built end-to-end machine learning models, processed large datasets, and translated complex data into actionable insights for stakeholders. I look forward to contributing my analytical and problem-solving skills to your team.\n\nBest regards,\nAmbigapathi V",
+  "omitted_jd_requirements": [
+    "cloud-based analytics and machine learning environments"
+  ],
+  "audit": {
+    "truth_check_passed": false,
+    "issues_found": [
+      "In the Certifications section, the certification name 'Master Machine Learning for Data Science & AI — CodeBasics' was altered. The Master CV lists it strictly as 'Master Machine Learning for Data Science — CodeBasics' (with the '& AI' variant only noted as a separate string on the DS resume). Changed back to match the Master CV exactly."
+    ],
+    "checked_by": "gemini:gemini-3.5-flash-lite",
+    "checked_at": "2026-12-27T13:35:19Z"
+  },
+  "provider": "gemini:gemini-3.5-flash-lite"
+}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Secrets (never commit!)
+config/secrets.env
+*.key
+
+# Cloned external repos
+external/
+
+# Temporary runtime caches (tracker & docs/data.json ARE committed for cloud sync)
+data/raw_jobs.json
+data/run_summary.json

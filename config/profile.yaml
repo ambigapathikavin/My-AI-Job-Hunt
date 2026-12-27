@@ -1,0 +1,113 @@
+# AI Job Hunt — 7-Step Pipeline (Personalized for Ambigapathi V)
+# Exact workflow from Vaibhav Sisinty's video:
+# Find (Career-Ops + Freehire/ATS + JobSpy) -> Score strictly /5.00 -> Tailor CV (2-pass truth audit)
+# -> Apply yourself -> Track + Follow up + Referral -> Mock Interview -> Daily 8:00 AM IST Telegram alert
+
+candidate:
+  name: "Ambigapathi V"
+  email: "ambigapathikavin2@gmail.com"
+  location_home: "Salem, Tamil Nadu, India"
+  cv_path: "cv/master_cv.md"
+  max_experience_years: 3
+  min_experience_years: 0
+
+search:
+  # Covers BOTH of your resumes: Data Analyst + Data Scientist / ML / NLP
+  target_titles:
+    - "Data Analyst"
+    - "Product Analyst"
+    - "Data Scientist"
+    - "Machine Learning Engineer"
+    - "NLP Engineer"
+  locations:
+    - "India"
+    - "Remote"
+  country_indeed: "india"
+  # 72h for generous fresh matches (change to 24-48 for tight daily runs)
+  hours_old: 72
+  results_per_query: 25
+  jobspy_sites:
+    - "indeed"
+    - "linkedin"
+  # Direct public company ATS boards (Freehire-style — zero Docker, zero rate limits!)
+  ats_boards:
+    greenhouse:
+      - "razorpay"
+      - "datadog"
+      - "stripe"
+    lever:
+      - "atlassian"
+    ashby:
+      - "linear"
+      - "notion"
+  career_ops_export: "external/career-ops/data/jobs.json"
+  freehire_api_url: ""
+
+filters:
+  exclude_title_keywords:
+    - "senior"
+    - "sr."
+    - "sr "
+    - "staff"
+    - "principal"
+    - "lead"
+    - "director"
+    - "vp "
+    - "head of"
+    - "manager"
+    - "architect"
+    - "8+ years"
+    - "10+ years"
+  staffing_agency_keywords:
+    - "staffing"
+    - "recruiting"
+    - "recruitment"
+    - "talent solutions"
+    - "consultancy"
+    - "manpower"
+    - "randstad"
+    - "adecco"
+    - "robert half"
+    - "teksystems"
+    - "apex systems"
+    - "kelly services"
+    - "hays"
+    - "michael page"
+    - "teamlease"
+    - "quess"
+    - "collabera"
+    - "naukri recruitment"
+  verify_still_open: true
+  max_url_checks: 80
+  max_roles_to_score: 30
+
+scoring:
+  # STRICT video threshold: only notify & tailor roles >= 4.00 / 5.00
+  min_score_to_notify: 4.00
+  max_daily_top: 0
+  provider: "auto"
+  gemini_model: "gemini-3.5-flash-lite"
+  anthropic_model: "claude-sonnet-4-20250514"
+
+workflow:
+  never_auto_apply: true
+  tailor_cv_for_matches: true
+  followup_day_1: 3
+  followup_day_2: 7
+  max_tailored_per_run: 5
+
+notifications:
+  # Daily 8:00 AM IST Email digest (mobile, laptop, tablet, web)
+  email_enabled: true
+  email_to: "ambigapathikavin2@gmail.com"
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  attach_tailored_pdfs: true
+  # Telegram optional fallback (disabled by default — using Email!)
+  telegram_enabled: false
+  # Set true to also include 3-day / 7-day follow-up reminders for Applied jobs
+  send_followup_reminders: true
+  # Public GitHub Pages URL for your mobile-friendly web tracker (optional)
+  dashboard_url: ""
+  # Send a short quiet email if 0 roles scored >= 4.00 today
+  notify_when_zero_matches: true
