@@ -8,12 +8,12 @@ ENV NODE_ENV=production
 ENV PORT=3000
 
 COPY package*.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm install --no-audit --no-fund
 
 COPY . .
 
 WORKDIR /app/web
-RUN npm ci --no-audit --no-fund && npm run build
+RUN npm install --no-audit --no-fund && npm run build
 
 EXPOSE 3000
 CMD ["sh", "-c", "node server.mjs start -H 0.0.0.0 -p ${PORT:-3000}"]
