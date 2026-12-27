@@ -17,22 +17,23 @@
     "source": "jobspy:indeed",
     "is_staffing_agency": false,
     "role_mismatch_warning": "",
-    "biggest_gap": "Experience with cloud-based analytics environments.",
-    "reason": "The candidate has strong matching skills in Python, SQL, exploratory data analysis, and machine learning libraries like scikit-learn, XGBoost, and TensorFlow, aligning well with an advanced analytics internship.",
+    "biggest_gap": "The candidate's education is a B.Sc. in Agriculture rather than a traditional quantitative degree currently being pursued.",
+    "reason": "The internship matches the candidate's Data Science and Machine Learning track well, utilizing Python, SQL, exploratory data analysis, and ML frameworks like Scikit-learn, XGBoost, and TensorFlow.",
     "one_line_verdict": "Strong match for an analytics internship utilizing Python, SQL, and machine learning.",
     "tailored_cv_pdf": "output/tailored/ets-internship-advanced-analytic-2980fe/tailored_cv.pdf",
     "tailored_cv_md": "output/tailored/ets-internship-advanced-analytic-2980fe/tailored_cv.md",
-    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Internship - Advanced Analytics role at ETS. With hands-on experience in machine learning, exploratory data analysis, feature engineering, and predictive modeling through my work at Omdena, I am well-prepared to contribute to the analytical capabilities of ETS-IQ.\n\nMy technical background includes Python, SQL, Scikit-learn, XGBoost, TensorFlow, and PyTorch. I have successfully built end-to-end machine learning models, processed large datasets, and translated complex data into actionable insights for stakeholders. I look forward to contributing my analytical and problem-solving skills to your team.\n\nBest regards,\nAmbigapathi V",
+    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my strong interest in the Advanced Analytics Internship at ETS. With hands-on experience in Python, SQL, machine learning, exploratory data analysis, and feature engineering through my work at Omdena and projects like Credit Risk Modeling, I am well-equipped to contribute to the analytical capabilities of the ETS-IQ platform. I have collaborated with cross-functional teams to build data pipelines, evaluate model performance, and translate analytical findings into actionable recommendations. I welcome the opportunity to bring my problem-solving skills to ETS.\n\nBest regards,\nAmbigapathi V",
     "omitted_jd_requirements": [
       "cloud-based analytics and machine learning environments"
     ],
     "truth_audit": {
       "truth_check_passed": false,
       "issues_found": [
-        "In the Certifications section, the certification name 'Master Machine Learning for Data Science & AI — CodeBasics' was altered. The Master CV lists it strictly as 'Master Machine Learning for Data Science — CodeBasics' (with the '& AI' variant only noted as a separate string on the DS resume). Changed back to match the Master CV exactly."
+        "Under Experience -> Omdena bullet 3: Added 'feature engineering' which is not present in the master CV bullet ('Implements data preprocessing and validation workflows...').",
+        "Under Experience -> Omdena bullet 4: Added 'and recommendations' to 'translating complex data into actionable metrics and recommendations for stakeholders'. The master CV states: 'translating complex text data into actionable metrics for stakeholders'."
       ],
       "checked_by": "gemini:gemini-3.5-flash-lite",
-      "checked_at": "2026-12-27T13:35:19Z"
+      "checked_at": "2026-12-27T14:01:41Z"
     },
     "form_drafts": {
       "why_interested": "I am eager to contribute to the ETS-IQ Insights Platform as an Advanced Analytics intern to apply my data science and machine learning skills to enterprise-level challenges. My background in developing predictive models and transforming complex datasets into actionable insights aligns closely with ETS's mission of driving operational efficiency through data.",
@@ -43,5 +44,55 @@
     },
     "followup_3d_message": "Hi [Recruiter Name],\n\nI hope you're having a great week. I wanted to briefly follow up on my application for the Internship - Advanced Analytics role at ETS submitted a few days ago. I am very enthusiastic about the opportunity to contribute my data science and analytics experience to the ETS-IQ team. Thank you for your time and consideration!\n\nBest regards,\nAmbigapathi V",
     "referral_request_message": "Hi [Connection Name],\n\nI hope you're doing well! I'm reaching out because I recently applied for the Internship - Advanced Analytics position at ETS and saw your background with the company. Given my hands-on experience in machine learning, Python, and data analysis through Omdena, I'm very excited about this opportunity. Would you be open to a brief chat about your experience at ETS?\n\nBest,\nAmbigapathi V"
+  },
+  {
+    "id": "ad0cb3691480",
+    "score": 4.1,
+    "verdict": "APPLY",
+    "company": "Agile infoz",
+    "title": "Data Science Developer",
+    "location": "KL, India",
+    "is_remote": false,
+    "status": "Not Applied",
+    "date_found": "2026-12-27",
+    "date_applied": "",
+    "followup_3d_date": "2026-12-30",
+    "followup_7d_date": "2027-01-03",
+    "replied": "No",
+    "official_url": "https://in.indeed.com/viewjob?jk=74077187062f525b",
+    "source": "jobspy:indeed",
+    "is_staffing_agency": false,
+    "role_mismatch_warning": "",
+    "biggest_gap": "Specific commercial experience with MySQL, PostgreSQL, or SQLite database management.",
+    "reason": "The candidate has strong matching skills in Python, Pandas, NumPy, Scikit-learn, SQL, and EDA which align directly with the core requirements of this Data Science Developer role.",
+    "one_line_verdict": "Strong technical skill match despite the unpaid initial internship term.",
+    "tailored_cv_pdf": "output/tailored/agile-infoz-data-science-developer-ad0cb3/tailored_cv.pdf",
+    "tailored_cv_md": "output/tailored/agile-infoz-data-science-developer-ad0cb3/tailored_cv.md",
+    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Data Science Developer position at Agile infoz. With hands-on experience in Python, SQL, exploratory data analysis, and machine learning through my work with Omdena and independent projects like Credit Risk Modeling, I am eager to contribute to your team. My background includes building data pipelines, cleaning large datasets using Pandas and NumPy, and training models with Scikit-learn and XGBoost. I look forward to bringing my problem-solving skills and collaborative approach to your upcoming projects.\n\nBest regards,\nAmbigapathi V",
+    "omitted_jd_requirements": [
+      "MySQL",
+      "PostgreSQL",
+      "SQLite",
+      "ChatGPT",
+      "GitHub Copilot",
+      "Cursor AI",
+      "Jupyter Notebook",
+      "VS Code"
+    ],
+    "truth_audit": {
+      "truth_check_passed": true,
+      "issues_found": [],
+      "checked_by": "gemini:gemini-3.5-flash-lite",
+      "checked_at": "2026-12-27T14:01:33Z"
+    },
+    "form_drafts": {
+      "why_interested": "I am eager to join Agile infoz as a Data Science Developer to apply my background in Python, machine learning, and data analysis. Building practical solutions and collaborating with teams aligns closely with my hands-on project experience in predictive analytics and NLP.",
+      "relevant_experience_summary": "At Omdena, I gained hands-on experience building automated data extraction pipelines, cleaning unstructured text datasets, and developing BERT-based classification models. I have also built end-to-end machine learning solutions like a credit risk modeling application using Scikit-learn, Pandas, and XGBoost, alongside interactive data visualizations in Power BI.",
+      "earliest_start_date": "",
+      "expected_salary": "",
+      "work_authorization": ""
+    },
+    "followup_3d_message": "Hi [Recruiter Name],\n\nI hope you are having a great week. I wanted to follow up on my application for the Data Science Developer role at Agile infoz submitted a few days ago. With my hands-on background in Python, machine learning, and data processing from my work at Omdena, I am very enthusiastic about the opportunity to contribute to your team. Please let me know if you need any additional information from my side.\n\nBest regards,\nAmbigapathi V",
+    "referral_request_message": "Hi [Connection Name],\n\nI hope you're doing well! I noticed you are connected with Agile infoz, where I recently applied for the Data Science Developer position. Given my hands-on project experience in Python, machine learning, and data analysis, I am very excited about the opening. I would love to briefly chat about your experience at the company if you have a few minutes to spare.\n\nBest,\nAmbigapathi V"
   }
 ]

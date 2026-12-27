@@ -1,17 +1,42 @@
 {
   "funnel": {
-    "updated_at": "2026-12-27T13:34:26Z",
-    "total_checked": 1593,
-    "raw_kept": 199,
-    "deduplicated": 153,
-    "closed_removed": 1,
-    "still_open": 152,
+    "updated_at": "2026-12-27T14:00:55Z",
+    "total_checked": 1613,
+    "raw_kept": 209,
+    "deduplicated": 159,
+    "closed_removed": 0,
+    "still_open": 159,
     "scored": 30,
-    "matches_4plus": 1,
+    "matches_4plus": 2,
     "min_score_threshold": 4.0,
     "scorer_used": "gemini:gemini-3.5-flash-lite"
   },
   "jobs": [
+    {
+      "source": "jobspy:indeed",
+      "company": "Agile infoz",
+      "title": "Data Science Developer",
+      "location": "KL, India",
+      "url": "https://in.indeed.com/viewjob?jk=74077187062f525b",
+      "description": "We are looking for passionate, enthusiastic, and self-motivated **Data Science Developers** to join our team.\n\nThis opportunity is open to freshers who want to begin their careers in Data Science, Python Development, and Artificial Intelligence, as well as experienced professionals with practical knowledge of data analysis, machine learning, and Python-based application development.\n\nCandidates should have knowledge of Python, data analysis, databases, and machine learning fundamentals. Familiarity with AI-powered development tools and a willingness to learn new technologies will be an advantage.\n\nWe are looking for candidates who enjoy solving problems using data, building practical solutions, working independently, collaborating with a team, and supporting junior developers or interns.\n\nKey Responsibilities\n\n* Develop Python-based applications for data analysis and data processing.\n* Collect, clean, transform, and prepare datasets for analysis.\n* Perform exploratory data analysis (EDA) to identify patterns, trends, and insights.\n* Develop and evaluate machine learning models for suitable business problems.\n* Work with Python libraries such as Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn.\n* Write SQL queries and work with databases such as MySQL, PostgreSQL, or SQLite.\n* Create data visualizations, reports, and dashboards to communicate findings.\n* Integrate data science and machine learning models into applications and APIs.\n* Use AI-powered development tools to improve coding efficiency, debugging, and productivity.\n* Test, debug, and optimize data processing workflows and applications.\n* Work independently on assigned tasks and collaborate with team members.\n* Support and mentor interns in Python, data analysis, and machine learning where required.\n* Participate in real-time software development and data science projects.\n* Stay updated with developments in data science, machine learning, and AI technologies.\n\nRequired Technical Skills\n\n**Programming Language**\n\n* Python\n\n**Data Analysis and Processing**\n\n* Pandas\n* NumPy\n* Data cleaning and preprocessing\n* Exploratory Data Analysis (EDA)\n\n**Data Visualization**\n\n* Matplotlib\n* Seaborn\n* Basic dashboard and report development\n\n**Machine Learning**\n\n* Supervised and unsupervised learning fundamentals\n* Regression and classification\n* Model training, testing, and evaluation\n* Scikit-learn\n\n**Database and SQL**\n\n* MySQL\n* PostgreSQL\n* SQLite\n* SQL queries and data retrieval\n\n**AI Tools and Technologies**\n\n* ChatGPT\n* GitHub Copilot\n* Cursor AI\n* Other AI-powered coding and development tools\n\n**Development Tools**\n\n* Git and GitHub\n* Jupyter Notebook\n* VS Code or similar development environments\n\nKnowledge of statistics, probability, mathematics, and data interpretation will be an advantage.\n\nAdditional Skills and Expectations\n\n* Good logical thinking and problem-solving skills.\n* Interest in data analysis, machine learning, and artificial intelligence.\n* Ability to understand datasets and derive meaningful insights.\n* Willingness to learn new tools, libraries, and technologies.\n* Ability to work independently and as part of a team.\n* Good communication and collaboration skills.\n* Responsible attitude towards assigned tasks and project deadlines.\n* Willingness to guide and support junior developers or interns where required.\n* Ability to use AI-powered tools responsibly to support development and debugging.\n\nFresher Internship and Employment Opportunity\n\nFreshers interested in building a career in Data Science, Python Development, and Machine Learning are welcome to apply.\n\nInitial Internship Period: 3 Months\n\n* The initial three-month internship will be unpaid. No salary or stipend will be provided during this period.\n* Travel expenses may be provided during the internship based on the candidate's performance.\n* Interns will have opportunities to gain practical exposure through real-time software development and data science projects.\n* Candidates will gain practical experience in Python, data analysis, data visualization, machine learning fundamentals, and AI-powered development tools.\n* A Real-Time Working Internship Certificate will be provided upon successful completion of the internship.\n\nAfter Successful Completion of 3 Months\n\n* Candidate performance will be evaluated based on technical skills, learning ability, work quality, dedication, teamwork, and project contributions.\n* Candidates who meet the company's performance expectations may be offered permanent employment.\n* Salary and permanent employment terms will be communicated upon successful selection for the permanent position.\n\n**Note:** Successful completion of the internship does not automatically guarantee permanent employment. Selection depends on the candidate's performance and the company's requirements.\n\nOpportunity for Experienced Candidates\n\nExperienced Data Science Developers and Python professionals with relevant data science or machine learning experience are also welcome to apply.\n\nCandidates should have practical experience in:\n\n* Python programming and data processing.\n* Data cleaning, preprocessing, and exploratory data analysis.\n* Pandas, NumPy, and data visualization libraries.\n* Machine learning algorithms and model evaluation.\n* SQL and database management.\n* Building data science applications and integrating machine learning models.\n* AI-assisted coding and development workflows.\n* Independent project execution and teamwork.\n* Guiding and mentoring junior developers or interns where required.\n\nSalary and employment terms will be discussed based on technical expertise, relevant experience, and interview performance.\n\nWho Can Apply?\n\n* Freshers interested in Data Science, Machine Learning, and AI.\n* Experienced Data Science Developers.\n* Python Developers interested in transitioning into Data Science.\n* Candidates with knowledge of Python, SQL, data analysis, and machine learning fundamentals.\n* Candidates familiar with AI-powered coding tools or ",
+      "date_posted": "2026-12-25",
+      "is_remote": false,
+      "id": "ad0cb3691480",
+      "sources": [
+        "jobspy:indeed"
+      ],
+      "is_staffing_agency": false,
+      "still_open": true,
+      "open_check_note": "Not checked",
+      "score": 4.1,
+      "verdict": "APPLY",
+      "reason": "The candidate has strong matching skills in Python, Pandas, NumPy, Scikit-learn, SQL, and EDA which align directly with the core requirements of this Data Science Developer role.",
+      "biggest_gap": "Specific commercial experience with MySQL, PostgreSQL, or SQLite database management.",
+      "role_mismatch_warning": "",
+      "one_line_verdict": "Strong technical skill match despite the unpaid initial internship term.",
+      "scorer": "gemini:gemini-3.5-flash-lite",
+      "scored_at": "2026-12-27T13:59:01Z"
+    },
     {
       "source": "jobspy:indeed",
       "company": "ETS",
@@ -27,15 +52,15 @@
       ],
       "is_staffing_agency": false,
       "still_open": true,
-      "open_check_note": "Open",
+      "open_check_note": "Not checked",
       "score": 4.1,
       "verdict": "APPLY",
-      "reason": "The candidate has strong matching skills in Python, SQL, exploratory data analysis, and machine learning libraries like scikit-learn, XGBoost, and TensorFlow, aligning well with an advanced analytics internship.",
-      "biggest_gap": "Experience with cloud-based analytics environments.",
+      "reason": "The internship matches the candidate's Data Science and Machine Learning track well, utilizing Python, SQL, exploratory data analysis, and ML frameworks like Scikit-learn, XGBoost, and TensorFlow.",
+      "biggest_gap": "The candidate's education is a B.Sc. in Agriculture rather than a traditional quantitative degree currently being pursued.",
       "role_mismatch_warning": "",
-      "one_line_verdict": "Strong match for an analytics internship utilizing Python, SQL, and machine learning.",
+      "one_line_verdict": "Strong technical alignment for an advanced analytics internship, though background degree differs slightly.",
       "scorer": "gemini:gemini-3.5-flash-lite",
-      "scored_at": "2026-12-27T13:33:08Z"
+      "scored_at": "2026-12-27T13:59:06Z"
     }
   ]
 }
