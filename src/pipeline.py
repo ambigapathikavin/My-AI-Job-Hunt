@@ -135,6 +135,53 @@ def export_dashboard_data() -> None:
         f"{len(compact_scored)} scored, {len(inbox_roles[:200])} inbox)."
     )
 
+    # Also sync directly into official career-ops/data/pipeline.md & applications.md
+    co_data = ROOT / "career-ops" / "data"
+    if (ROOT / "career-ops").exists():
+        co_data.mkdir(parents=True, exist_ok=True)
+        seen_urls: set[str] = set()
+        pending_lines: list[str] = []
+        for j in raw_payload.get("jobs", []):
+            url = (j.get("url") or "").strip()
+            if not url or url in seen_urls:
+                continue
+            seen_urls.add(url)
+            comp = re.sub(r"[\|\r\n]+", " ", str(j.get("company") or "Unknown")).strip()
+            title = re.sub(r"[\|\r\n]+", " ", str(j.get("title") or "Role")).strip()
+            loc = re.sub(r"[\|\r\n]+", " ", str(j.get("location") or "Remote")).strip()
+            dp = str(j.get("date_posted") or "").strip()
+            extra = f" | posted: {dp}" if dp else ""
+            pending_lines.append(f"- [ ] {url} | {comp} | {title} | {loc}{extra}")
+
+        proc_lines: list[str] = []
+        app_rows: list[str] = []
+        for idx, item in enumerate(tracker, start=1):
+            url = (item.get("official_url") or item.get("url") or "").strip()
+            comp = re.sub(r"[\|\r\n]+", " ", str(item.get("company") or "Unknown")).strip()
+            title = re.sub(r"[\|\r\n]+", " ", str(item.get("title") or "Role")).strip()
+            sc = float(item.get("score") or 0.0)
+            st = re.sub(r"[\|\r\n]+", " ", str(item.get("status") or "Evaluated")).strip()
+            dt = str(item.get("date_found") or "").strip()
+            notes = re.sub(r"[\|\r\n]+", " ", str(item.get("one_line_verdict") or item.get("reason") or "")).strip()[:160]
+            proc_lines.append(f"- [x] #{idx:03d} | {url} | {comp} | {title} | score: {sc:.1f}/5")
+            app_rows.append(f"| {idx:03d} | {dt} | {comp} | {title} | {sc:.1f}/5 | {st} | — | — | {notes} |")
+
+        (co_data / "pipeline.md").write_text(
+            "# Pipeline\n\n## Pendientes\n\n"
+            + "\n".join(pending_lines)
+            + "\n\n## Procesadas\n\n"
+            + "\n".join(proc_lines)
+            + "\n",
+            encoding="utf-8",
+        )
+        apps_header = (
+            "# Applications Tracker\n\n"
+            "| # | Date | Company | Role | Score | Status | PDF | Report | Notes |\n"
+            "|---|------|---------|------|-------|--------|-----|--------|-------|\n"
+        )
+        (co_data / "applications.md").write_text(apps_header + "\n".join(app_rows) + "\n", encoding="utf-8")
+        print(f"[career-ops] Synced {len(pending_lines)} pending & {len(app_rows)} tracked roles.")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the 7-step AI Job Hunt pipeline")

@@ -1,0 +1,19 @@
+# Official career-ops Web App (Next.js 16 + Node 22)
+# Deploy on Render, Railway, or Fly.io (protect with Basic Auth / Cloudflare Access!)
+FROM node:22-slim
+
+WORKDIR /app
+ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+ENV NODE_ENV=production
+ENV PORT=3000
+
+COPY package*.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY . .
+
+WORKDIR /app/web
+RUN npm ci --no-audit --no-fund && npm run build
+
+EXPOSE 3000
+CMD ["npm", "start"]

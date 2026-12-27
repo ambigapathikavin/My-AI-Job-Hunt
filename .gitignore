@@ -9,6 +9,9 @@ venv/
 config/secrets.env
 *.key
 
+# Private tailored PDFs (attached to your private email only!)
+output/
+
 # Cloned external repos
 external/
 

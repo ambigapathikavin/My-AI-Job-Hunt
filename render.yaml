@@ -1,0 +1,16 @@
+# Render Blueprint for Official career-ops Web App
+# NOTE: Always put password protection / private access in front of career-ops!
+services:
+  - type: web
+    name: my-career-ops-web
+    runtime: docker
+    rootDir: career-ops
+    dockerfilePath: Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CAREER_OPS_WEB_ALLOWED_HOSTS
+        sync: false
