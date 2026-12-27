@@ -3,53 +3,96 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#faf8f4" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>AI Job Hunt Tracker — 4.00+ Matches</title>
+  <title>career-ops · Ambigapathi V — AI Job Hunt</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <h1>🎯 AI Job Hunt</h1>
-        <p class="subtitle" id="meta-line">7-step workflow · Daily 8:00 AM IST · Always Apply Yourself</p>
+  <div class="app-shell">
+    <!-- Desktop Sidebar (collapses to drawer on mobile) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-badge">CO</span>
+        <span class="brand-name">career-ops</span>
+        <button class="icon-btn mobile-only" id="close-sidebar-btn" aria-label="Close menu">✕</button>
       </div>
-      <div class="top-actions">
-        <button id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+
+      <button class="search-trigger" id="search-trigger" type="button">
+        <span>🔍 Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item" data-view="today">
+          <span class="nav-ic">⊞</span><span>Today</span>
+        </button>
+        <button class="nav-item" data-view="explore">
+          <span class="nav-ic">◎</span><span>Explore</span><span class="nav-pill-new">LIVE</span>
+        </button>
+        <button class="nav-item" data-view="scans">
+          <span class="nav-ic">🗓</span><span>Scheduled scans</span>
+        </button>
+        <button class="nav-item active" data-view="pipeline">
+          <span class="nav-ic">☰</span><span>Pipeline</span>
+        </button>
+        <button class="nav-item" data-view="followups">
+          <span class="nav-ic">↗</span><span>Follow-ups</span>
+        </button>
+        <button class="nav-item" data-view="portals">
+          <span class="nav-ic">⊕</span><span>Portals</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-ic">📊</span><span>Analytics</span>
+        </button>
+        <button class="nav-item" data-view="cv">
+          <span class="nav-ic">📄</span><span>CV</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-status" id="sidebar-status">Daily 8:00 AM IST · Email On</div>
+        <button class="btn btn-outline btn-sm btn-block" id="export-csv-btn">Export Tracker CSV</button>
       </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="mobile-header mobile-only">
+        <button class="icon-btn" id="open-sidebar-btn" aria-label="Open menu">☰</button>
+        <div class="mobile-brand"><span class="brand-badge sm">CO</span><span>career-ops</span></div>
+        <button class="icon-btn" id="mobile-search-btn" aria-label="Search">🔍</button>
+      </header>
+
+      <main class="content" id="view-root">
+        <div class="loading-state">Loading your job pipeline…</div>
+      </main>
     </div>
-  </header>
+  </div>
 
-  <main class="container">
-    <section class="funnel" id="funnel-cards">
-      <div class="stat"><span class="stat-val" id="stat-checked">0</span><span class="stat-lbl">Checked</span></div>
-      <div class="stat"><span class="stat-val" id="stat-unique">0</span><span class="stat-lbl">Unique</span></div>
-      <div class="stat"><span class="stat-val" id="stat-open">0</span><span class="stat-lbl">Still Open</span></div>
-      <div class="stat"><span class="stat-val" id="stat-scored">0</span><span class="stat-lbl">Scored</span></div>
-      <div class="stat stat-accent"><span class="stat-val" id="stat-matches">0</span><span class="stat-lbl">≥ 4.00</span></div>
-    </section>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav mobile-only" aria-label="Quick navigation">
+    <button class="bottom-item" data-view="today"><span>⊞</span><small>Today</small></button>
+    <button class="bottom-item active" data-view="pipeline"><span>☰</span><small>Pipeline</small></button>
+    <button class="bottom-item" data-view="followups"><span>↗</span><small>Follow-ups</small></button>
+    <button class="bottom-item" data-view="analytics"><span>📊</span><small>Stats</small></button>
+    <button class="bottom-item" data-view="cv"><span>📄</span><small>CV</small></button>
+  </nav>
 
-    <section class="controls">
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="matches">≥ 4.00 Matches</button>
-        <button class="tab" data-tab="applied">Applied</button>
-        <button class="tab" data-tab="followup">Follow-Up Due</button>
-        <button class="tab" data-tab="all">All Scored</button>
+  <!-- Command Palette / Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Search jobs">
+      <div class="modal-head">
+        <input type="search" id="global-search-input" placeholder="Search company, role, location, or skill…" autofocus />
+        <button class="icon-btn" id="close-search-btn" aria-label="Close">✕</button>
       </div>
-      <input type="search" id="search-input" class="search" placeholder="Filter company, role, location..." />
-    </section>
+      <div class="modal-results" id="global-search-results"></div>
+    </div>
+  </div>
 
-    <section id="jobs-list" class="jobs-list">
-      <div class="empty-card">Loading tracker data…</div>
-    </section>
-  </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer class="footer">
-    <p>Works on mobile, laptop & tablet. Status changes save in this browser; click <strong>Export CSV</strong> anytime to back up.</p>
-  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>

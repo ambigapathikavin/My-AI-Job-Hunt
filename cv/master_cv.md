@@ -4,7 +4,7 @@
 # tools, employers, or skills not listed below.
 
 # Ambigapathi V
-Location: Salem, Tamil Nadu, India | Phone: 9488936650 | Email: ambigapathikavin2@gmail.com | Links: LinkedIn, GitHub, Portfolio
+Location: Salem, Tamil Nadu, India | Phone: 9488936650 | Email: ambigapathikavin2@gmail.com | GitHub: https://github.com/ambigapathikavin | LinkedIn: (add LinkedIn URL) | Portfolio: (add Portfolio URL)
 
 ## Target Tracks
 - **Track A — Data Analyst / BI / Product Analyst**

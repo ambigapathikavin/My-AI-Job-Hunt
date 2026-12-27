@@ -2,8 +2,9 @@
 
 Usage:
   python src/pipeline.py                 # Full run (Steps 1 -> 2 -> 3 -> 4/5 -> Dashboard -> Step 7)
-  python src/pipeline.py --dry-notify    # Full run, preview Telegram message without sending
+  python src/pipeline.py --dry-notify    # Full run, preview Email alert without sending
   python src/pipeline.py --skip-scrape   # Re-score & rebuild dashboard from existing raw_jobs.json
+  python src/pipeline.py --export-only   # Refresh docs/data.json for the web app without scraping/scoring
 """
 
 from __future__ import annotations
@@ -16,20 +17,32 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from step1_find_roles import run_step1
-from step2_score_roles import run_step2
+from step2_score_roles import run_step2, deduplicate
 from step3_tailor_cv import run_step3
 from step4_5_tracker_and_drafts import run_step4_5
 from step7_notify_email import run_step7
-from utils import DOCS_DIR, DATA_DIR, ensure_dirs, load_config, read_json, utc_now_iso, write_json
+from utils import (
+    DATA_DIR,
+    DOCS_DIR,
+    ensure_dirs,
+    load_config,
+    load_cv_text,
+    read_json,
+    utc_now_iso,
+    write_json,
+)
 
 
 def export_dashboard_data() -> None:
-    """Exports consolidated JSON for the mobile/laptop web dashboard (docs/index.html)."""
+    """Exports consolidated JSON for the Career-Ops-style web app (docs/index.html)."""
     cfg = load_config()
     scored_payload = read_json(DATA_DIR / "scored_jobs.json", {"funnel": {}, "jobs": []})
+    raw_payload = read_json(DATA_DIR / "raw_jobs.json", {"stats": {}, "jobs": []})
     tracker = read_json(DATA_DIR / "tracker.json", [])
 
-    # Compact all scored jobs (drop huge raw descriptions to keep dashboard super fast on mobile)
+    scored_ids = {j.get("id") for j in scored_payload.get("jobs", [])}
+    tracked_ids = {j.get("id") for j in tracker}
+
     compact_scored = []
     for j in scored_payload.get("jobs", []):
         compact_scored.append(
@@ -40,6 +53,7 @@ def export_dashboard_data() -> None:
                 "company": j.get("company", ""),
                 "title": j.get("title", ""),
                 "location": j.get("location", ""),
+                "date_posted": j.get("date_posted", ""),
                 "is_remote": bool(j.get("is_remote", False)),
                 "official_url": j.get("url", ""),
                 "source": ", ".join(j.get("sources", [j.get("source", "")])),
@@ -48,31 +62,88 @@ def export_dashboard_data() -> None:
                 "reason": j.get("reason", ""),
                 "biggest_gap": j.get("biggest_gap", ""),
                 "one_line_verdict": j.get("one_line_verdict", ""),
+                "still_open": bool(j.get("still_open", True)),
+                "open_check_note": j.get("open_check_note", ""),
+                "scored_at": j.get("scored_at", ""),
             }
         )
 
+    # Deduplicated unscored roles for the Pipeline "INBOX" tab
+    inbox_roles = []
+    for j in deduplicate(raw_payload.get("jobs", [])):
+        if j.get("id") in scored_ids or j.get("id") in tracked_ids:
+            continue
+        inbox_roles.append(
+            {
+                "id": j.get("id"),
+                "company": j.get("company", ""),
+                "title": j.get("title", ""),
+                "location": j.get("location", ""),
+                "date_posted": j.get("date_posted", ""),
+                "is_remote": bool(j.get("is_remote", False)),
+                "official_url": j.get("url", ""),
+                "source": ", ".join(j.get("sources", [j.get("source", "")])),
+                "is_staffing_agency": False,
+                "status": "Inbox",
+            }
+        )
+
+    try:
+        cv_text = load_cv_text(cfg)
+    except Exception:
+        cv_text = ""
+
+    search_cfg = cfg.get("search", {})
+    notif_cfg = cfg.get("notifications", {})
     payload = {
         "generated_at": utc_now_iso(),
         "candidate_name": cfg.get("candidate", {}).get("name", ""),
+        "candidate_email": cfg.get("candidate", {}).get("email", ""),
+        "candidate_location": cfg.get("candidate", {}).get("location_home", ""),
         "min_score_threshold": float(cfg.get("scoring", {}).get("min_score_to_notify", 4.0)),
-        "target_titles": cfg.get("search", {}).get("target_titles", []),
-        "locations": cfg.get("search", {}).get("locations", []),
+        "target_titles": search_cfg.get("target_titles", []),
+        "locations": search_cfg.get("locations", []),
+        "schedule": {
+            "cron_utc": "30 2 * * *",
+            "label": "Daily at 8:00 AM IST (02:30 UTC)",
+            "email_enabled": bool(notif_cfg.get("email_enabled", True)),
+            "email_to": notif_cfg.get("email_to", cfg.get("candidate", {}).get("email", "")),
+            "never_auto_apply": bool(cfg.get("workflow", {}).get("never_auto_apply", True)),
+            "repo_url": "https://github.com/ambigapathikavin/My-AI-Job-Hunt",
+        },
+        "portals": {
+            "jobspy_sites": search_cfg.get("jobspy_sites", []),
+            "ats_boards": search_cfg.get("ats_boards", {}),
+            "career_ops_export": search_cfg.get("career_ops_export", ""),
+            "freehire_api_url": search_cfg.get("freehire_api_url", ""),
+            "raw_stats": raw_payload.get("stats", {}),
+        },
         "funnel": scored_payload.get("funnel", {}),
         "tracker": tracker,
         "all_scored": compact_scored,
+        "inbox": inbox_roles[:200],
+        "master_cv_md": cv_text,
     }
     write_json(DOCS_DIR / "data.json", payload)
-    print(f"[dashboard] Exported docs/data.json ({len(tracker)} tracked, {len(compact_scored)} scored).")
+    print(
+        f"[dashboard] Exported docs/data.json ({len(tracker)} tracked, "
+        f"{len(compact_scored)} scored, {len(inbox_roles[:200])} inbox)."
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the 7-step AI Job Hunt pipeline")
-    parser.add_argument("--dry-notify", action="store_true", help="Preview Telegram alert without sending")
+    parser.add_argument("--dry-notify", action="store_true", help="Preview Email alert without sending")
     parser.add_argument("--skip-scrape", action="store_true", help="Skip Step 1 scraping and reuse raw_jobs.json")
     parser.add_argument("--skip-tailor", action="store_true", help="Skip Step 3 CV tailoring")
+    parser.add_argument("--export-only", action="store_true", help="Only refresh docs/data.json")
     args = parser.parse_args()
 
     ensure_dirs()
+    if args.export_only:
+        export_dashboard_data()
+        return
+
     print("=== AI Job Hunt Pipeline (Exact 7-Step Video Workflow) ===")
     if not args.skip_scrape:
         run_step1()
