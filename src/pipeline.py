@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -93,13 +94,17 @@ def export_dashboard_data() -> None:
     except Exception:
         cv_text = ""
 
+    # Redact personal contact details before exporting to public docs/data.json
+    cv_public = re.sub(r"[\w\.\-+]+@[\w\.\-]+\.\w+", "[hidden email]", cv_text)
+    cv_public = re.sub(r"(?<!\d)(?:\+?\d[\d\s\-]{7,}\d)(?!\d)", "[hidden phone]", cv_public)
+
     search_cfg = cfg.get("search", {})
     notif_cfg = cfg.get("notifications", {})
     payload = {
         "generated_at": utc_now_iso(),
         "candidate_name": cfg.get("candidate", {}).get("name", ""),
-        "candidate_email": cfg.get("candidate", {}).get("email", ""),
-        "candidate_location": cfg.get("candidate", {}).get("location_home", ""),
+        "candidate_email": "",
+        "candidate_location": "India",
         "min_score_threshold": float(cfg.get("scoring", {}).get("min_score_to_notify", 4.0)),
         "target_titles": search_cfg.get("target_titles", []),
         "locations": search_cfg.get("locations", []),
@@ -107,7 +112,7 @@ def export_dashboard_data() -> None:
             "cron_utc": "30 2 * * *",
             "label": "Daily at 8:00 AM IST (02:30 UTC)",
             "email_enabled": bool(notif_cfg.get("email_enabled", True)),
-            "email_to": notif_cfg.get("email_to", cfg.get("candidate", {}).get("email", "")),
+            "email_to": "your inbox (via GitHub Secrets)",
             "never_auto_apply": bool(cfg.get("workflow", {}).get("never_auto_apply", True)),
             "repo_url": "https://github.com/ambigapathikavin/My-AI-Job-Hunt",
         },
@@ -122,7 +127,7 @@ def export_dashboard_data() -> None:
         "tracker": tracker,
         "all_scored": compact_scored,
         "inbox": inbox_roles[:200],
-        "master_cv_md": cv_text,
+        "master_cv_md": cv_public,
     }
     write_json(DOCS_DIR / "data.json", payload)
     print(

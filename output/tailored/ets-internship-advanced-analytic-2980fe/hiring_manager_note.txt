@@ -1,8 +1,0 @@
-Dear [Hiring Manager Name],
-
-I am writing to express my interest in the Internship - Advanced Analytics role at ETS. With hands-on experience in machine learning, exploratory data analysis, feature engineering, and predictive modeling through my work at Omdena, I am well-prepared to contribute to the analytical capabilities of ETS-IQ.
-
-My technical background includes Python, SQL, Scikit-learn, XGBoost, TensorFlow, and PyTorch. I have successfully built end-to-end machine learning models, processed large datasets, and translated complex data into actionable insights for stakeholders. I look forward to contributing my analytical and problem-solving skills to your team.
-
-Best regards,
-Ambigapathi V
