@@ -16,4 +16,4 @@ WORKDIR /app/web
 RUN npm ci --no-audit --no-fund && npm run build
 
 EXPOSE 3000
-CMD ["npm", "start"]
+CMD ["sh", "-c", "node server.mjs start -H 0.0.0.0 -p ${PORT:-3000}"]
