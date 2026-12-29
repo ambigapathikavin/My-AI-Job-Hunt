@@ -1,5 +1,57 @@
 [
   {
+    "id": "7efafce52582",
+    "score": 4.1,
+    "verdict": "APPLY",
+    "company": "American Express",
+    "title": "Analyst-Data Science (Gen AI)",
+    "location": "HR, India",
+    "is_remote": false,
+    "status": "Not Applied",
+    "date_found": "2026-12-29",
+    "date_applied": "",
+    "followup_3d_date": "2027-01-01",
+    "followup_7d_date": "2027-01-05",
+    "replied": "No",
+    "official_url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/requisitions/preview/26018044",
+    "source": "jobspy:indeed",
+    "is_staffing_agency": false,
+    "role_mismatch_warning": "",
+    "biggest_gap": "Lack of explicit commercial experience with advanced RAG frameworks like LangChain or LlamaIndex in professional production environments.",
+    "reason": "The candidate has strong overlapping skills in Python, SQL, NLP, and Hugging Face, matching the GenAI/Data Science requirements.",
+    "one_line_verdict": "Strong GenAI alignment with solid NLP and Python background for an early-career profile.",
+    "tailored_cv_pdf": "output/tailored/american-express-analyst-data-science-gen-ai-7efafc/tailored_cv.pdf",
+    "tailored_cv_md": "output/tailored/american-express-analyst-data-science-gen-ai-7efafc/tailored_cv.md",
+    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Analyst-Data Science (Gen AI) role at American Express. With hands-on data science experience at Omdena building BERT-based NLP models, scalable data pipelines, and MLOps workflows, I bring strong Python and SQL skills alongside experience processing unstructured text data and deploying ML solutions with Streamlit. I have successfully developed automated text classification and information extraction systems and optimized machine learning models using Scikit-learn, TensorFlow, and XGBoost. I would welcome the opportunity to contribute my technical background to your analytics initiatives.\n\nBest regards,\nAmbigapathi V",
+    "omitted_jd_requirements": [
+      "Retrieval-Augmented Generation (RAG)",
+      "prompt engineering",
+      "agentic AI",
+      "LangChain",
+      "LangGraph",
+      "LlamaIndex",
+      "vector-based retrieval",
+      "semantic search",
+      "model fine-tuning",
+      "responsible AI principles"
+    ],
+    "truth_audit": {
+      "truth_check_passed": true,
+      "issues_found": [],
+      "checked_by": "gemini:gemini-3.5-flash-lite",
+      "checked_at": "2026-12-29T09:52:41Z"
+    },
+    "form_drafts": {
+      "why_interested": "I am eager to join the AIM team at American Express to apply advanced data science, machine learning, and generative AI solutions to global commercial services. My background in developing BERT-based models, NLP workflows, and predictive analytics aligns well with your focus on driving business strategy through AI-powered capabilities.",
+      "relevant_experience_summary": "At Omdena, I gained hands-on experience building automated data extraction pipelines, processing large-scale text datasets, and developing a BERT-based news classification system achieving 98% accuracy. I have also engineered NLP-powered medical prescription processing solutions using Named Entity Recognition and deployed machine learning models for credit risk modeling using Python, Scikit-learn, and XGBoost.",
+      "earliest_start_date": "",
+      "expected_salary": "",
+      "work_authorization": ""
+    },
+    "followup_3d_message": "Hi [Recruiter Name],\n\nI’m following up on my application for the Analyst-Data Science (Gen AI) role at American Express. With my hands-on experience in machine learning, NLP, and Python from my work at Omdena, I am very excited about the opportunity to contribute to the AIM team. I would love to briefly discuss how my background matches your needs. Thank you for your time!\n\nBest regards,\nAmbigapathi V",
+    "referral_request_message": "Hi [Connection Name],\n\nI hope you're doing well. I recently applied for the Analyst-Data Science (Gen AI) position at American Express and noticed your background there. Given my hands-on experience in machine learning, NLP, and Python through projects at Omdena, I am very enthusiastic about the team's work. Would you be open to a brief chat about your experience at American Express?\n\nBest,\nAmbigapathi V"
+  },
+  {
     "id": "2980fec69b38",
     "score": 4.1,
     "verdict": "APPLY",
