@@ -1,11 +1,11 @@
 {
   "funnel": {
-    "updated_at": "2026-12-29T09:52:33Z",
-    "total_checked": 1669,
-    "raw_kept": 246,
-    "deduplicated": 199,
+    "updated_at": "2026-12-30T09:43:19Z",
+    "total_checked": 1621,
+    "raw_kept": 201,
+    "deduplicated": 174,
     "closed_removed": 0,
-    "still_open": 199,
+    "still_open": 174,
     "scored": 30,
     "matches_4plus": 1,
     "min_score_threshold": 4.0,
@@ -30,12 +30,12 @@
       "open_check_note": "Not checked",
       "score": 4.1,
       "verdict": "APPLY",
-      "reason": "The candidate has strong overlapping skills in Python, SQL, NLP, and Hugging Face, matching the GenAI/Data Science requirements.",
-      "biggest_gap": "Lack of explicit commercial experience with advanced RAG frameworks like LangChain or LlamaIndex in professional production environments.",
+      "reason": "The candidate's strong background in NLP, Hugging Face, BERT models, and Python/SQL directly aligns with American Express's requirement for GenAI and Data Science solutions. Experience level (0-3 years) and project work fit the entry-to-mid expectations.",
+      "biggest_gap": "Lack of explicit production experience with advanced RAG frameworks (like LangChain, LlamaIndex) or vector databases mentioned in preferred qualifications.",
       "role_mismatch_warning": "",
-      "one_line_verdict": "Strong GenAI alignment with solid NLP and Python background for an early-career profile.",
+      "one_line_verdict": "Strong match for GenAI data science; solid NLP background maps well to role requirements.",
       "scorer": "gemini:gemini-3.5-flash-lite",
-      "scored_at": "2026-12-29T09:51:01Z"
+      "scored_at": "2026-12-30T09:42:02Z"
     }
   ]
 }

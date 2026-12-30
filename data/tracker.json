@@ -17,12 +17,12 @@
     "source": "jobspy:indeed",
     "is_staffing_agency": false,
     "role_mismatch_warning": "",
-    "biggest_gap": "Lack of explicit commercial experience with advanced RAG frameworks like LangChain or LlamaIndex in professional production environments.",
-    "reason": "The candidate has strong overlapping skills in Python, SQL, NLP, and Hugging Face, matching the GenAI/Data Science requirements.",
+    "biggest_gap": "Lack of explicit production experience with advanced RAG frameworks (like LangChain, LlamaIndex) or vector databases mentioned in preferred qualifications.",
+    "reason": "The candidate's strong background in NLP, Hugging Face, BERT models, and Python/SQL directly aligns with American Express's requirement for GenAI and Data Science solutions. Experience level (0-3 years) and project work fit the entry-to-mid expectations.",
     "one_line_verdict": "Strong GenAI alignment with solid NLP and Python background for an early-career profile.",
     "tailored_cv_pdf": "output/tailored/american-express-analyst-data-science-gen-ai-7efafc/tailored_cv.pdf",
     "tailored_cv_md": "output/tailored/american-express-analyst-data-science-gen-ai-7efafc/tailored_cv.md",
-    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Analyst-Data Science (Gen AI) role at American Express. With hands-on data science experience at Omdena building BERT-based NLP models, scalable data pipelines, and MLOps workflows, I bring strong Python and SQL skills alongside experience processing unstructured text data and deploying ML solutions with Streamlit. I have successfully developed automated text classification and information extraction systems and optimized machine learning models using Scikit-learn, TensorFlow, and XGBoost. I would welcome the opportunity to contribute my technical background to your analytics initiatives.\n\nBest regards,\nAmbigapathi V",
+    "hiring_manager_note": "Dear [Hiring Manager Name],\n\nI am writing to express my interest in the Analyst-Data Science (Gen AI) position at American Express. With hands-on experience in Machine Learning, NLP, and deep learning through Omdena, I have developed BERT-based NLP models, scalable data pipelines, and MLOps workflows. My background includes building automated text classification systems, NLP-powered information extraction, and predictive models using Python, SQL, Scikit-learn, TensorFlow, and Hugging Face. I welcome the opportunity to apply my data science and natural language processing experience to your team.\n\nBest regards,\nAmbigapathi V",
     "omitted_jd_requirements": [
       "Retrieval-Augmented Generation (RAG)",
       "prompt engineering",
@@ -39,7 +39,7 @@
       "truth_check_passed": true,
       "issues_found": [],
       "checked_by": "gemini:gemini-3.5-flash-lite",
-      "checked_at": "2026-12-29T09:52:41Z"
+      "checked_at": "2026-12-30T09:43:26Z"
     },
     "form_drafts": {
       "why_interested": "I am eager to join the AIM team at American Express to apply advanced data science, machine learning, and generative AI solutions to global commercial services. My background in developing BERT-based models, NLP workflows, and predictive analytics aligns well with your focus on driving business strategy through AI-powered capabilities.",
