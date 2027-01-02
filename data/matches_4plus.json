@@ -1,11 +1,11 @@
 {
   "funnel": {
-    "updated_at": "2027-01-01T10:02:51Z",
-    "total_checked": 1549,
-    "raw_kept": 176,
-    "deduplicated": 144,
+    "updated_at": "2027-01-02T09:30:45Z",
+    "total_checked": 1495,
+    "raw_kept": 154,
+    "deduplicated": 122,
     "closed_removed": 0,
-    "still_open": 144,
+    "still_open": 122,
     "scored": 30,
     "matches_4plus": 0,
     "min_score_threshold": 4.0,
